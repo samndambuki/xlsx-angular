@@ -38,6 +38,34 @@ export class ExcelEditorComponent {
     if (updated === null) return;
     row[0] = updated;
   }
+  deleteRow(index: number): void {
+    if (!this.data || this.data.length === 0) {
+      console.warn('No sheet data loaded');
+      return;
+    }
+    if (index === 0) {
+      alert('cannot delete header row');
+      return;
+    }
+    if (index < 0 || index >= this.data.length) {
+      console.error('row index out of range', index);
+      return;
+    }
+    this.data.splice(index, 1);
+    const updatedWs = XLSX.utils.aoa_to_sheet(this.data);
+    const wb = this.workbook ? this.workbook : XLSX.utils.book_new();
+    const name =
+      this.sheetName ||
+      (wb && wb.SheetNames && wb.SheetNames.length
+        ? wb.SheetNames[0]
+        : 'Sheet1');
+    wb.Sheets[name] = updatedWs;
+    if (!wb.SheetNames.includes(name)) {
+      wb.SheetNames.push(name);
+    }
+    this.workbook = wb;
+    
+  }
   downloadFile(filename = 'UpdatedFile.xlsx'): void {
     const ws = XLSX.utils.aoa_to_sheet(this.data);
     const wb = this.workbook ? this.workbook : XLSX.utils.book_new();

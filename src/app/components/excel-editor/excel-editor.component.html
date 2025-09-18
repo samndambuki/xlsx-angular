@@ -15,12 +15,18 @@
       {{ col }}
     </td>
     <td>
-      <button class="btn btn-primary m-2" (click)="editRow(i)">Edit</button>
-      <button class="btn btn-danger">Delete</button>
+      <button type="button" class="btn btn-primary m-2" (click)="editRow(i)">
+        Edit
+      </button>
+      <button class="btn btn-danger" (click)="deleteRow(i)">Delete</button>
     </td>
   </tr>
 </table>
 
-<button class="btn btn-primary" (click)="downloadFile()" *ngIf="data.length">
+<button
+  class="btn btn-primary"
+  (click)="downloadFile()"
+  *ngIf="data.length"
+>
   Download updated excel file
 </button>
