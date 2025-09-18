@@ -1,0 +1,26 @@
+<p class="m-2 semi-bold">Excel Row Manager</p>
+<div class="input-group mb-3">
+  <input
+    type="file"
+    class="form-control"
+    id="inputGroupFile02"
+    (change)="onFileChange($event)"
+  />
+  <label class="input-group-text" for="inputGroupFile02">Upload</label>
+</div>
+
+<table class="table" *ngIf="data.length">
+  <tr *ngFor="let row of data; let i = index">
+    <td *ngFor="let col of row">
+      {{ col }}
+    </td>
+    <td>
+      <button class="btn btn-primary m-2" (click)="editRow(i)">Edit</button>
+      <button class="btn btn-danger">Delete</button>
+    </td>
+  </tr>
+</table>
+
+<button class="btn btn-primary" (click)="downloadFile()" *ngIf="data.length">
+  Download updated excel file
+</button>
